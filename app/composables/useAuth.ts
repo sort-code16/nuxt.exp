@@ -10,34 +10,12 @@ export default function useAuth() {
         user.value = null;
     }
 
-    const fetchUserSSR = async () => {
-        // Use `useFetch` instead of `$fetch` so client cookies are automatically forwarded during SSR
-        const { data, error } = await useFetch('/api/v1/auth/me');
-
-        if (error.value) {
-            console.error('Error while getting data: ', error.value);
-            clearUser();
-
-            return;
-        }
-
-        user.value = data.value;
-    };
-
-    // NOTE: For client side updates only
-    const fetchUser = async (strictCookieForwarding = false) => {
-        // if (user.value) return;
-
+    const fetchUser = async () => {
         loading.value = true;
 
         try {
-            user.value = await $fetch('/api/v1/auth/me', {
-                // ...(strictCookieForwarding && { headers: useRequestHeaders(['cookie']) } as object | false || {}),
-                ...(strictCookieForwarding
-                    ? { headers: useRequestHeaders(['cookie']) }
-                    : {}
-                ),
-            });
+            // `useRequestFetch()` forwards client cookies on SSR; behaves like regular `$fetch` on the client
+            user.value = await useRequestFetch()('/api/v1/auth/me');
         } catch (e) {
             if (e instanceof FetchError) {
                 if (import.meta.client) { // prevent double execution on hard reload, as this is called in both middleware and plugin
@@ -72,8 +50,6 @@ export default function useAuth() {
             body: credentials,
         });
 
-        // user.value = response.data;
-
         return response;
     };
 
@@ -90,7 +66,6 @@ export default function useAuth() {
         loading,
         isLoggedIn: computed(() => !!user.value),
 
-        fetchUserSSR,
         fetchUser,
         login,
         register,

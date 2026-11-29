@@ -1,5 +1,6 @@
 /**
- * Hydrates user state once on client after SSR for cached routes defined in `nuxt.config.ts`
+ * Hydrates user state once on client after SSR for cached routes defined in `nuxt.config.ts`.
+ * NOTE: Avoid on pages after middleware that already calls `fetchUser()`.
  */
 export default defineNuxtPlugin(async () => {
     const cachedPaths = ['/'];
