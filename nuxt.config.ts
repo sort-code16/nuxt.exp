@@ -1,3 +1,23 @@
+const routeRules = {
+    '/': { swr: true }, // 3600
+    // '/about': { isr: 600 },
+    // '/api/health': { cache: { maxAge: 60 } },
+    // '/dashboard': { ssr: false },
+};
+
+const cachedRoutes = Object.entries(routeRules)
+    .filter(([path, rule]) => {
+        // ignore API routes, as `user-to-state.client` plugin targets page routes
+        if (path.startsWith('/api/')) return false;
+
+        return Boolean(
+            rule
+            && typeof rule === 'object'
+            && ('swr' in rule || 'isr' in rule || 'cache' in rule),
+        );
+    })
+    .map(([path]) => path);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     modules: [
@@ -53,6 +73,8 @@ export default defineNuxtConfig({
         public: {
             supportAddress: '',
             formSubmitLink: '',
+
+            cachedRoutes,
         },
     },
 
@@ -61,10 +83,7 @@ export default defineNuxtConfig({
         'shared/**/*.{test,spec}.{ts,js}',
     ],
 
-    // NOTE: Keep cached routes in sync with `cachedPaths` in `app/plugins/user-to-state.client.ts`
-    routeRules: {
-        '/': { swr: 300 },
-    },
+    routeRules,
 
     devServer: {
         host: '0.0.0.0',
