@@ -61,6 +61,11 @@ export default defineNuxtConfig({
         'shared/**/*.{test,spec}.{ts,js}',
     ],
 
+    // NOTE: Keep cached routes in sync with `cachedPaths` in `app/plugins/user-to-state.client.ts`
+    routeRules: {
+        '/': { swr: 300 },
+    },
+
     devServer: {
         host: '0.0.0.0',
         port: 3000,
