@@ -5,7 +5,7 @@ const { notifications, removeNotification } = useNotifications();
 <template>
     <div
         v-if="notifications.length"
-        class="nexp-scrollbar app-notifications"
+        class="nexp-scrollbar nexp-scrollbar--y app-notifications"
         role="log"
         aria-live="polite"
         aria-atomic="false"

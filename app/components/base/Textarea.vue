@@ -93,7 +93,7 @@ const describedBy = computed(() => {
             :aria-required="required || undefined"
             :aria-invalid="invalid || undefined"
             :aria-describedby="describedBy"
-            class="nexp-textarea__field"
+            class="nexp-scrollbar nexp-textarea__field"
             :class="{ 'nexp-textarea__field--auto-resize': autoResize }"
             :style="`min-height: calc(${minLines}lh + 10px)`"
             v-bind="fieldAttrs"
@@ -143,8 +143,6 @@ const describedBy = computed(() => {
     }
 
     &__field {
-        scrollbar-width: thin;
-        scrollbar-color: #808080 transparent;
         resize: vertical;
         max-width: 100%;
         width: 100%;

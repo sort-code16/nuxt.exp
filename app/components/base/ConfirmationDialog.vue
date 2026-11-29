@@ -53,7 +53,7 @@ defineExpose({
     <dialog
         :id
         ref="nexpDialog"
-        class="nexp-scrollbar nexp-confirmation-dialog"
+        class="nexp-scrollbar nexp-scrollbar--y nexp-confirmation-dialog"
     >
         <div class="nexp-confirmation-dialog__header">
             <h3>{{ title }}</h3>

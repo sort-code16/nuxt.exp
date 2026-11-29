@@ -85,14 +85,17 @@ fieldset {
 }
 
 .nexp-scrollbar {
-    overflow-y: auto;
-    scrollbar-gutter: stable both-edges;
     scrollbar-width: thin;
     scrollbar-color: #808080 transparent;
-    padding-inline: 24px;
 
-    @media (pointer: fine) {
-        padding-inline: 12px;
+    &--y {
+        overflow-y: auto;
+        scrollbar-gutter: stable both-edges;
+        padding-inline: 24px;
+
+        @media (pointer: fine) {
+            padding-inline: 12px;
+        }
     }
 }
 

@@ -57,7 +57,7 @@ onUnmounted(() => {
 
 <template>
     <div
-        class="nexp-scrollbar app-page-layout"
+        class="nexp-scrollbar nexp-scrollbar--y app-page-layout"
         :class="{ 'app-page-layout--without-paddings': arePaddingsSkipped }"
     >
         <!-- ref="pagesWrapper" -->

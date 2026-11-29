@@ -45,7 +45,7 @@ onMounted(() => {
         </div> -->
 
         <div class="nexp-mb-4 slider-wrapper">
-            <section class="slider">
+            <section class="nexp-scrollbar slider">
                 <div class="slider__item">1</div>
                 <div class="slider__item">2</div>
                 <div class="slider__item">3</div>
@@ -171,6 +171,8 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+@use 'sass:string';
+
 .slider-wrapper {
     position: relative;
 
@@ -193,26 +195,21 @@ onMounted(() => {
     gap: .5%;
     overflow-x: scroll;
     padding-bottom: 4px;
-    scroll-snap-type: inline mandatory;
+    scroll-snap-type: x mandatory;
     position: relative;
 
     &__item {
+        // Workaround: prevent Sass from intercepting native CSS random()
+        --hue: #{string.unquote('random(0deg, 360deg)')};
+
         scroll-snap-align: center;
         height: 100px;
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #f00;
+        background-color: hsl(var(--hue) 50% 50%);
         font-size: 32px;
         color: #fff;
-
-        &:nth-child(2n) {
-            background-color: #0f0;
-        }
-
-        &:nth-child(3n+1) {
-            background-color: #00f;
-        }
 
         @media (width >= 576px) {
             height: 200px;
