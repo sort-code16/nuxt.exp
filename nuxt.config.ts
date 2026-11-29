@@ -1,7 +1,10 @@
 const routeRules = {
-    '/': { swr: true }, // 3600
+    '/': { swr: true }, // 3600 (1 hour)
+    '/dialogs': { swr: true },
+    '/projects': { swr: true },
+
+    '/api/v1/projects': { swr: 120 }, // shorthand for `{ cache: { swr: true, maxAge: 60 } }` (2 minutes)
     // '/about': { isr: 600 },
-    // '/api/health': { cache: { maxAge: 60 } },
     // '/dashboard': { ssr: false },
 };
 
