@@ -14,12 +14,12 @@ export function useDrizzle() {
         // }
 
         _db = drizzle({
+            schema,
+            casing: 'snake_case', // keep in sync with drizzle.config.ts
             connection: {
                 url: databaseUrl,
                 authToken: databaseToken,
             },
-
-            schema,
         });
     }
 
@@ -31,6 +31,7 @@ export function useDrizzle() {
 export type UserDatabaseType = typeof tables.usersTable.$inferSelect;
 export type SafeUserDatabaseType = Omit<UserDatabaseType, 'password'>;
 
+// keep the shared 'SafeUserType' aligned with the database shape without exposing the password
 const _checkSafeUserTypeConsistency: SafeUserDatabaseType extends SafeUserType
     ? SafeUserType extends SafeUserDatabaseType
         ? true
