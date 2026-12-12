@@ -60,21 +60,42 @@ onMounted(() => {
 
         <section class="nexp-mb-4 accordion">
             <details name="tool" open>
-                <summary>What is Vue?</summary>
+                <summary>
+                    <ClientOnly>
+                        <BaseIcon name="chevron-down" />
+                    </ClientOnly>
+
+                    <span>What is Vue?</span>
+                </summary>
+
                 <p>Vue (pronounced /vjuː/, like view) is a JavaScript framework for building user interfaces.</p>
                 <!-- eslint-disable-next-line @stylistic/max-len -->
                 <p>It builds on top of standard HTML, CSS, and JavaScript and provides a declarative, component-based programming model that helps you efficiently develop user interfaces of any complexity.</p>
             </details>
 
             <details name="tool">
-                <summary>What is Nuxt?</summary>
+                <summary>
+                    <ClientOnly>
+                        <BaseIcon name="chevron-down" />
+                    </ClientOnly>
+
+                    <span>What is Nuxt?</span>
+                </summary>
+
                 <p>The Full-Stack Vue Framework</p>
                 <!-- eslint-disable-next-line @stylistic/max-len -->
                 <p>Build fast, production-ready web apps with Vue. File-based routing, auto-imports, and server-side rendering, all configured out of the box.</p>
             </details>
 
             <details name="tool">
-                <summary>What is Drizzle ORM?</summary>
+                <summary>
+                    <ClientOnly>
+                        <BaseIcon name="chevron-down" />
+                    </ClientOnly>
+
+                    <span>What is Drizzle ORM?</span>
+                </summary>
+
                 <p>Drizzle ORM - next gen TypeScript ORM.</p>
                 <p>Drizzle ORM is a lightweight and performant TypeScript ORM with developer experience in mind.</p>
             </details>
@@ -235,6 +256,15 @@ onMounted(() => {
             border: 1px solid;
             background-color: #eee;
             padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none; // Hides the marker in Firefox, Chrome, and Edge.
+
+            // Hides the marker in Safari and iOS.
+            &::-webkit-details-marker {
+                display: none;
+            }
 
             &:hover,
             &:focus-visible {
@@ -246,6 +276,10 @@ onMounted(() => {
         &:open {
             summary {
                 background-color: #ddd;
+
+                .nexp-icon {
+                    transform: rotate(180deg);
+                }
             }
 
             &::details-content {
