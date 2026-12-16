@@ -40,6 +40,8 @@ Return two separate outputs:
 
 Always include `Canonical Example` from an actual baseline file, with its repository-relative source path. Use the smallest useful excerpt by default; when the user explicitly requests a complete file example, include the full source file without omitting blocks or content. Do not invent or silently combine patterns. If evidence cannot support an example, retain the section and state that no canonical example can be extracted.
 
+Set `applyTo` to match the analyzed file depth. For a flat target with no nested directories, use a direct-child glob such as `app/assets/icons/*.svg`. Use a recursive glob such as `app/components/base/**/*.vue` only when applicable files are nested below the target.
+
 ## Approval and Saving
 
 - Derive the output path as `.github/instructions/generated/<first-segment>/<remaining-segments-kebab>.instructions.md`.
@@ -51,7 +53,7 @@ Use this structure:
 
 ````markdown
 ---
-applyTo: "<repository-relative/directory/**/*.ext>"
+applyTo: "<repository-relative glob matching the analyzed files>"
 ---
 
 # <Directory Name> Conventions
