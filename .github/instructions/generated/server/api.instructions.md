@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
     const validatedBodyResult = await readValidatedBody(event, loginSchema.safeParse);
 
     if (!validatedBodyResult.success) {
-        console.log('Login validation error: ', z.prettifyError(validatedBodyResult.error));
+        console.error(`[API error at ${event.path}]: `, z.prettifyError(validatedBodyResult.error));
 
         throw createError({
             status: 422, // 422 Unprocessable Entity

@@ -83,7 +83,7 @@ export default defineNuxtConfig({
 
     ignore: [
         'app/pages/**/components/**/*.vue',
-        'shared/**/*.{test,spec}.{ts,js}',
+        '{app,shared}/**/*.{test,spec}.{ts,js}',
     ],
 
     routeRules,
