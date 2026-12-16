@@ -21,6 +21,10 @@ Defines guidance specific to base components that complements the shared base-co
 
 - **MUST STRIP / AVOID** `withDefaults()` and utility CSS classes.
 
+## Portability
+
+- **MUST** include locally any browser-default reset styles a component depends on, regardless of project-wide resets, so it remains portable across projects.
+
 ## Consistency
 
 - **MUST** check neighboring components before introducing a new API or styling pattern.
