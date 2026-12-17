@@ -29,6 +29,8 @@ logs
 !.vscode/settings.json
 !.vscode/extensions.json
 
-*.sqlite
 .stylelintcache
+*.tsbuildinfo
+*.sqlite
+
 /reports/

@@ -4,7 +4,7 @@ const { isValidParam } = useRouteValidation();
 
 definePageMeta({
     name: 'post',
-    validate: ({ params }) => isValidParam(params.id), // isValidParam(params.id) || { status: 404, statusText: 'Post not found' }
+    validate: ({ params }) => typeof params.id === 'string' && isValidParam(params.id), // isValidParam(params.id) || { status: 404, statusText: 'Post not found' }
 });
 
 const { id } = route.params;

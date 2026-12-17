@@ -28,7 +28,7 @@
     "drizzle-orm": "^0.45.2",
     "eslint": "^10.11.0",
     "jsonwebtoken": "^9.0.3",
-    "nuxt": "^4.6.1",
+    "nuxt": "^4.7.1",
     "stylelint": "^17.15.0",
     "vue": "^3.5.40",
     "vue-router": "^5.2.0",
@@ -41,7 +41,8 @@
     "postcss-html": "^2.0.0",
     "sass": "^1.102.0",
     "stylelint-config-standard-scss": "^17.0.0",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "vue-tsc": "^3.4.2"
   },
   "allowScripts": {
     "esbuild": true,

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import PostForm from '../components/PostForm.vue';
 
 const route = useRoute();
@@ -7,7 +7,7 @@ const route = useRoute();
 const { isValidParam } = useRouteValidation();
 
 definePageMeta({
-    validate: ({ params }) => isValidParam(params.id),
+    validate: ({ params }) => typeof params.id === 'string' && isValidParam(params.id),
 });
 
 const form = ref({ title: 'test 1', content: 'content test 1' });
