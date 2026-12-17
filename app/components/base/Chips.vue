@@ -16,6 +16,8 @@ const { label, color } = defineProps<IChipsProps>();
 </template>
 
 <style scoped lang="scss">
+@use 'sass:list';
+
 .nexp-chips {
     --nexp-chips-bg: gainsboro;
     --nexp-chips-color: darkslategray;
@@ -34,34 +36,20 @@ const { label, color } = defineProps<IChipsProps>();
     line-height: 1.2;
     vertical-align: middle;
 
-    &--blue {
-        --nexp-chips-bg: lightblue;
-        --nexp-chips-color: navy;
-    }
+    $chips-themes: (
+        blue: (lightblue, navy),
+        green: (honeydew, darkgreen),
+        red: (mistyrose, darkred),
+        orange: (bisque, #a04000),
+        brown: (wheat, saddlebrown),
+        violet: (lavender, purple),
+    );
 
-    &--green {
-        --nexp-chips-bg: honeydew;
-        --nexp-chips-color: darkgreen;
-    }
-
-    &--red {
-        --nexp-chips-bg: mistyrose;
-        --nexp-chips-color: darkred;
-    }
-
-    &--orange {
-        --nexp-chips-bg: bisque;
-        --nexp-chips-color: #a04000;
-    }
-
-    &--brown {
-        --nexp-chips-bg: wheat;
-        --nexp-chips-color: saddlebrown;
-    }
-
-    &--violet {
-        --nexp-chips-bg: lavender;
-        --nexp-chips-color: purple;
+    @each $name, $colors in $chips-themes {
+        &--#{$name} {
+            --nexp-chips-bg: #{list.nth($colors, 1)};
+            --nexp-chips-color: #{list.nth($colors, 2)};
+        }
     }
 }
 </style>
