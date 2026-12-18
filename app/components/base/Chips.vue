@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export type ChipsColorType = 'gray' | 'blue' | 'green' | 'red' | 'orange' | 'brown' | 'violet';
+export type ChipsColorType = 'blue' | 'green' | 'red' | 'orange' | 'brown' | 'violet';
 
 export interface IChipsProps {
     label: string;
@@ -37,12 +37,12 @@ const { label, color } = defineProps<IChipsProps>();
     vertical-align: middle;
 
     $chips-themes: (
-        blue: (lightblue, navy),
-        green: (honeydew, darkgreen),
-        red: (mistyrose, darkred),
-        orange: (bisque, #a04000),
-        brown: (wheat, saddlebrown),
-        violet: (lavender, purple),
+        'blue': (lightblue, navy),
+        'green': (honeydew, darkgreen),
+        'red': (mistyrose, darkred),
+        'orange': (bisque, #a04000),
+        'brown': (wheat, saddlebrown),
+        'violet': (lavender, purple),
     );
 
     @each $name, $colors in $chips-themes {

@@ -77,7 +77,7 @@ const describedBy = computed(() => {
             :for="fieldID"
             class="nexp-select__label"
         >
-            <span class="nexp-select__label-text">{{ label }}</span>
+            <span>{{ label }}</span>
 
             <span
                 v-if="required"

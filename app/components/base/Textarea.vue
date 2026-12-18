@@ -74,7 +74,7 @@ const describedBy = computed(() => {
             :for="fieldID"
             class="nexp-textarea__label"
         >
-            <span class="nexp-textarea__label-text">{{ label }}</span>
+            <span>{{ label }}</span>
 
             <span
                 v-if="required"
