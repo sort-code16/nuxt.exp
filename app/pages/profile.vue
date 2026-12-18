@@ -139,7 +139,7 @@ onMounted(() => {
 
         <form class="nexp-mb-4" novalidate @submit.prevent="() => {}">
             <div class="nexp-mb-4">
-                <div class="nexp-mb-3 date-field">
+                <div class="nexp-mb-3 time-field">
                     <span>Created:</span>
 
                     <NuxtTime
@@ -148,7 +148,7 @@ onMounted(() => {
                     />
                 </div>
 
-                <div class="date-field">
+                <div class="time-field">
                     <span>Last updated:</span>
 
                     <NuxtTime
@@ -237,7 +237,7 @@ header {
     align-items: center;
 }
 
-.date-field {
+.time-field {
     display: flex;
     flex-direction: column;
     gap: 8px;

@@ -61,11 +61,11 @@ onMounted(() => {
         <section class="nexp-mb-4 accordion">
             <details name="tool" open>
                 <summary>
+                    <span>What is Vue?</span>
+
                     <ClientOnly>
                         <BaseIcon name="chevron-down" />
                     </ClientOnly>
-
-                    <span>What is Vue?</span>
                 </summary>
 
                 <p>Vue (pronounced /vjuː/, like view) is a JavaScript framework for building user interfaces.</p>
@@ -75,11 +75,11 @@ onMounted(() => {
 
             <details name="tool">
                 <summary>
+                    <span>What is Nuxt?</span>
+
                     <ClientOnly>
                         <BaseIcon name="chevron-down" />
                     </ClientOnly>
-
-                    <span>What is Nuxt?</span>
                 </summary>
 
                 <p>The Full-Stack Vue Framework</p>
@@ -89,11 +89,11 @@ onMounted(() => {
 
             <details name="tool">
                 <summary>
+                    <span>What is Drizzle ORM?</span>
+
                     <ClientOnly>
                         <BaseIcon name="chevron-down" />
                     </ClientOnly>
-
-                    <span>What is Drizzle ORM?</span>
                 </summary>
 
                 <p>Drizzle ORM - next gen TypeScript ORM.</p>
@@ -257,8 +257,8 @@ onMounted(() => {
             background-color: #eee;
             padding: 8px 12px;
             display: flex;
-            align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            line-height: 16px; // related to icon size
             list-style: none; // Hides the marker in Firefox, Chrome, and Edge.
 
             // Hides the marker in Safari and iOS.
