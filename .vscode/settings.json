@@ -1,28 +1,26 @@
 {
-  "eslint.format.enable": true,
   "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   "editor.formatOnSave": true,
+  "files.insertFinalNewline": true,
 
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit",
   },
 
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features",
-    "files.insertFinalNewline": true
   },
 
-  "stylelint.enable": true,
   "stylelint.validate": ["css", "scss", "vue"],
-
   "css.validate": false,
   "scss.validate": false,
 
   "files.associations": {
-    "*.svg": "xml"
+    "*.svg": "xml",
   },
 
   "[xml]": {
-    "editor.defaultFormatter": "redhat.vscode-xml"
+    "editor.defaultFormatter": "redhat.vscode-xml",
   },
 }

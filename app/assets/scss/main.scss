@@ -14,38 +14,7 @@
 }
 
 :root {
-    --nexp-red-5: #dc362e;
     --nexp-red-6: #c23b22;
-
-    --nexp-brown-3: #a54e20;
-    --nexp-brown-4: #9f4312;
-
-    --nexp-orange-5: #f97316;
-
-    --nexp-green-1: #f2f9f5;
-    --nexp-green-2: #e0f0e3;
-    --nexp-green-3: #d8ecd0;
-    --nexp-green-4: #c1e1c1;
-    --nexp-green-5: #4caf50;
-    --nexp-green-6: #2d5a27;
-
-    --nexp-blue-1: #edf2fa;
-    --nexp-blue-2: #0b57d0;
-    --nexp-blue-3: #0842a0;
-    --nexp-blue-4: #3730a3;
-    --nexp-blue-5: #607d8b;
-    --nexp-blue-6: #1e1b4b;
-
-    --nexp-violet-5: #8e004b;
-
-    --nexp-black-1: #ccc;
-    --nexp-black-2: #474747;
-    --nexp-black-3: #333;
-    --nexp-black-4: #282828;
-    --nexp-black-5: #1f1f1f;
-    --nexp-black-6: #050505;
-
-    --nexp-gray-5: #9e9e9e;
 }
 
 html {
@@ -113,4 +82,8 @@ fieldset {
 
 .nexp-text-red {
     color: #f00;
+}
+
+.nexp-text-dark {
+    color: #474747;
 }

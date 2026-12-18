@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const route = useRoute();
 
 const { isValidParam } = useRouteValidation();
@@ -6,15 +6,15 @@ const { isValidParam } = useRouteValidation();
 definePageMeta({
     name: 'board',
     title: 'Board',
-    validate: ({ params }) => isValidParam(params.id), // isValidParam(params.id) || { status: 404, statusText: 'Board not found' }
+    validate: ({ params }) => typeof params.id === 'string' && isValidParam(params.id), // isValidParam(params.id) || { status: 404, statusText: 'Board not found' }
 });
 
 const id = route.params.id;
 
-const messages = ref([]);
+const messages = ref<string[]>([]);
 const messageInput = ref('');
 
-let ws = null;
+let ws: WebSocket | null = null;
 
 onMounted(() => {
     const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';

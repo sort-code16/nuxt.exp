@@ -38,10 +38,7 @@ onUnmounted(() => {
     <!-- :data-status="type" -->
     <div
         class="nexp-toast"
-        :class="[
-            `nexp-toast--${type}`,
-            { 'nexp-toast--with-close-btn': !duration },
-        ]"
+        :class="[`nexp-toast--${type}`, { 'nexp-toast--with-close-btn': !duration }]"
         :role="type === 'error' ? 'alert' : 'status'"
         :aria-live="type === 'error' ? 'assertive' : 'polite'"
         aria-atomic="true"
@@ -95,7 +92,7 @@ onUnmounted(() => {
     // border-color: var(--active-color);
 
     &--with-close-btn {
-        padding-inline-end: 33px;
+        padding-inline-end: 36px;
     }
 
     h3 {
@@ -106,38 +103,6 @@ onUnmounted(() => {
     p {
         line-height: 20px;
         overflow-wrap: anywhere;
-    }
-
-    &--success {
-        border-color: #008000;
-
-        h3 {
-            color: #008000;
-        }
-    }
-
-    &--error {
-        border-color: #f00;
-
-        h3 {
-            color: #f00;
-        }
-    }
-
-    &--info {
-        border-color: #00f;
-
-        h3 {
-            color: #00f;
-        }
-    }
-
-    &--warning {
-        border-color: #ffa500;
-
-        h3 {
-            color: #ffa500;
-        }
     }
 
     &__progress {
@@ -154,6 +119,23 @@ onUnmounted(() => {
         position: absolute;
         top: 8px;
         right: 8px;
+    }
+
+    $statuses: (
+        success: #008000,
+        error: #f00,
+        info: #00f,
+        warning: #ffa500,
+    );
+
+    @each $status, $color in $statuses {
+        &--#{$status} {
+            border-color: $color;
+
+            h3 {
+                color: $color;
+            }
+        }
     }
 }
 </style>

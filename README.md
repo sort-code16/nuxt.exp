@@ -9,8 +9,10 @@ Make sure to set up your `.env` file (or `.env` + `.env.local`)
 
 ```bash
 npm install
-npx drizzle-kit migrate
+npm run db:migrate:local
 npm run dev / preview / build
 ```
+
+The local migration command loads the database URL from `.env.local`.
 
 Check out the [Nuxt deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

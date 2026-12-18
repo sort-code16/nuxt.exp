@@ -9,12 +9,19 @@ definePageMeta({
     title: 'Profile',
 });
 
-// if (import.meta.dev) console.log('dev');
-// else console.log('else');
-
 const { user } = useAuth();
 const { success } = useNotifications();
-const { errors, setErrorsToFields/* , validateField */ } = useFormValidation();
+const { errors, setErrorsToFields } = useFormValidation();
+
+const timeFieldProps: Intl.DateTimeFormatOptions & { class: string } = {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short',
+    class: 'nexp-text-dark',
+};
 
 const passwordValidationConfig: IFieldValidationConfig = {
     schema: deleteProfileSchema.shape.password,
@@ -31,6 +38,17 @@ const formData = reactive<Omit<Required<RegisterSchemaType>, 'password'>>({
 const isDeleting = ref(false);
 const password = ref('');
 const deleteConfirmationError = ref('');
+
+const roleBadgeColor = computed(() => {
+    const colors: Record<UserRoleType, 'orange' | 'blue' | 'violet' | 'green'> = {
+        owner: 'blue',
+        moderator: 'green',
+        author: 'violet',
+        guest: 'orange',
+    };
+
+    return user.value ? colors[user.value.role] : undefined;
+});
 
 const clearDeleteConfirmationError = () => deleteConfirmationError.value = '';
 const clearPasswordError = () => errors.password = '';
@@ -113,10 +131,33 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="page-form">
-        <h1 class="nexp-mb-4">Profile</h1>
+    <main v-if="user" class="page-form">
+        <header class="nexp-mb-6">
+            <h1 class="nexp-me-2">Profile</h1>
+            <BaseChips :label="user.role" :color="roleBadgeColor" />
+        </header>
 
         <form class="nexp-mb-4" novalidate @submit.prevent="() => {}">
+            <div class="nexp-mb-4">
+                <div class="nexp-mb-3 date-field">
+                    <span>Created:</span>
+
+                    <NuxtTime
+                        :datetime="user.createdAt"
+                        v-bind="timeFieldProps"
+                    />
+                </div>
+
+                <div class="date-field">
+                    <span>Last updated:</span>
+
+                    <NuxtTime
+                        :datetime="user.updatedAt ?? user.createdAt"
+                        v-bind="timeFieldProps"
+                    />
+                </div>
+            </div>
+
             <div class="nexp-mb-3">
                 <BaseTextField
                     v-model="formData.email"
@@ -129,16 +170,14 @@ onMounted(() => {
                 />
             </div>
 
-            <div class="nexp-mb-3">
-                <BaseTextField
-                    v-model="formData.username"
-                    label="Username:"
-                    name="username"
-                    autocomplete="username"
-                    required
-                    readonly
-                />
-            </div>
+            <BaseTextField
+                v-model="formData.username"
+                label="Username:"
+                name="username"
+                autocomplete="username"
+                required
+                readonly
+            />
         </form>
 
         <BaseButton
@@ -174,11 +213,6 @@ onMounted(() => {
             </div>
 
             <BaseFieldValidationWrapper :error="errors.password" v-slot="{ describedBy }">
-                <!--
-                    name="password"
-                    @blur="validateField('password', $event, passwordValidationConfig)"
-                -->
-
                 <BaseTextField
                     v-model="password"
                     type="password"
@@ -197,6 +231,22 @@ onMounted(() => {
 
 <style scoped lang="scss">
 @use '~/assets/scss/page-form';
+
+header {
+    display: flex;
+    align-items: center;
+}
+
+.date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media (width >= 414px) {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
 
 dialog {
     p {

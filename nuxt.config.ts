@@ -83,13 +83,13 @@ export default defineNuxtConfig({
 
     ignore: [
         'app/pages/**/components/**/*.vue',
-        'shared/**/*.{test,spec}.{ts,js}',
+        '{app,shared}/**/*.{test,spec}.{ts,js}',
     ],
 
     routeRules,
 
     devServer: {
-        host: '0.0.0.0',
+        // host: '0.0.0.0',
         port: 3000,
     },
 

@@ -13,6 +13,11 @@ export default withNuxt(
             'vue/html-indent': ['error', 4],
             'vue/attribute-hyphenation': ['warn', 'never'],
 
+            'vue/padding-line-between-tags': ['error', [
+                { blankLine: 'always', prev: '*:multi-line', next: '*' },
+                { blankLine: 'always', prev: '*', next: '*:multi-line' },
+            ]],
+
             'vue/max-attributes-per-line': ['warn', {
                 singleline: { max: 6 },
             }],

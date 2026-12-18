@@ -13,7 +13,11 @@ const modules = import.meta.glob('~/assets/icons/*.svg', {
     eager: true,
 });
 
-const icon = computed(() => modules[`/assets/icons/${name}.svg`] || null);
+const icon = computed(() => {
+    const path = `/assets/icons/${name}.svg`;
+
+    return Object.entries(modules).find(([modulePath]) => modulePath.endsWith(path))?.[1] ?? null;
+});
 </script>
 
 <template>

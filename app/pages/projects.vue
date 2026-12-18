@@ -15,7 +15,7 @@ const loadProjects = async () => {
 
         projects.value = data;
     } catch (error) {
-        console.error('Failed to load projects', error)
+        console.error('Failed to load projects', error);
     } finally {
         isProjectsLoading.value = false;
     }
