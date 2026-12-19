@@ -106,7 +106,7 @@ onMounted(() => {
                 Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
 
                 <BaseHint text="There are no position try fallback options set.">
-                    <span>laborum</span>
+                    <span class="nexp-dotted-underline">laborum</span>
                 </BaseHint>.
             </p>
 
