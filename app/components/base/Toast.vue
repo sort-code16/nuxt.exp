@@ -82,7 +82,7 @@ onUnmounted(() => {
     // );
 
     position: relative;
-    min-width: 260px;
+    min-width: 220px;
     max-width: 100%;
     padding-block: 10px;
     padding-inline: 16px 24px;

@@ -45,15 +45,10 @@ const submitForm = async (event: Event) => {
     loading.value = true;
 
     try {
-        const { data: { username } } = await login(formData);
-
+        await login(formData);
         await navigateTo('/');
 
-        success(
-            `Hi, ${username}! You have successfully logged in.`,
-            undefined,
-            3000,
-        );
+        success('You have successfully logged in.', undefined, 4000);
     } catch (e) {
         if (e instanceof FetchError) {
             const msg = e.data?.message || e.message || 'Something went wrong.';
