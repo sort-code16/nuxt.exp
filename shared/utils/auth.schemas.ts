@@ -13,6 +13,7 @@ export const registerSchema = z.strictObject({
     username: z.string().trim().max(30).optional(),
     password: z
         .string()
+        .trim()
         .min(6, 'Password must be at least 6 characters long.')
         .refine(
             (password) => !truncates(password),
@@ -22,7 +23,7 @@ export const registerSchema = z.strictObject({
 
 export const loginSchema = z.strictObject({
     email: emailSchema,
-    password: z.string().nonempty(),
+    password: z.string().trim().nonempty(),
 });
 
 export type RegisterSchemaType = z.infer<typeof registerSchema>;
