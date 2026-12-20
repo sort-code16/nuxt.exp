@@ -92,7 +92,7 @@ onUnmounted(() => {
     // border-color: var(--active-color);
 
     &--with-close-btn {
-        padding-inline-end: 36px;
+        padding-inline-end: 42px;
     }
 
     h3 {

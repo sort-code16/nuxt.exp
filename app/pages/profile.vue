@@ -250,10 +250,11 @@ header {
 
 dialog {
     p {
-        line-height: 18px;
+        line-height: 1.2;
+        font-size: 12px;
 
         + p {
-            margin-top: 4px;
+            margin-top: 8px;
         }
     }
 }
