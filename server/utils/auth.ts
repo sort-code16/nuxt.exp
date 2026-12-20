@@ -7,13 +7,14 @@ const TOKEN_COOKIE_NAME = 'access_token';
 
 export function setAuthCookie(event: H3Event, user: SafeUserDatabaseType) {
     const { jwtSecret } = useRuntimeConfig();
-    const token = jwt.sign(user, jwtSecret, { expiresIn: '7d' });
+
+    const token = jwt.sign(user, jwtSecret, { expiresIn: '3d' });
 
     setCookie(event, TOKEN_COOKIE_NAME, token, {
         httpOnly: true,
         secure: !import.meta.dev,
         sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 7, // 7 days
+        maxAge: 60 * 60 * 24 * 3, // 3 days
         path: '/',
     });
 };

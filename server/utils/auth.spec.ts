@@ -10,6 +10,7 @@ import {
 } from 'vitest';
 
 import type { H3Event } from 'h3';
+import type { SafeUserType } from '#shared/types/users';
 
 const mocks = vi.hoisted(() => {
     const signedToken = 'test-signed-token';
@@ -57,10 +58,13 @@ describe('setAuthCookie', () => {
     it('creates an auth token and sets it to a cookie with correct params', () => {
         const event = {} as H3Event;
 
-        const user = {
+        const user: SafeUserType = {
             id: 42,
             email: 'user@example.com',
             username: 'user',
+            role: 'guest',
+            createdAt: new Date(),
+            updatedAt: null,
         };
 
         auth.setAuthCookie(event, user);
@@ -68,7 +72,7 @@ describe('setAuthCookie', () => {
         expect(mocks.sign).toHaveBeenCalledWith(
             user,
             mocks.jwtSecret,
-            { expiresIn: '7d' },
+            { expiresIn: '3d' },
         );
 
         expect(mocks.setCookie).toHaveBeenCalledWith(
@@ -79,7 +83,7 @@ describe('setAuthCookie', () => {
                 httpOnly: true,
                 secure: !import.meta.dev, // expect.any(Boolean)
                 sameSite: 'lax',
-                maxAge: 60 * 60 * 24 * 7,
+                maxAge: 60 * 60 * 24 * 3,
                 path: '/',
             },
         );
