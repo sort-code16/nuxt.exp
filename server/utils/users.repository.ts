@@ -50,4 +50,14 @@ export const usersRepository = {
 
         return result.length > 0;
     },
+
+    updateUser: async (id: UserDatabaseType['id'], data: Partial<UserInsertType>): Promise<UserDatabaseType | null> => {
+        const result = await db
+            .update(tables.usersTable)
+            .set(data)
+            .where(eq(tables.usersTable.id, id))
+            .returning();
+
+        return result[0] ?? null;
+    },
 };
