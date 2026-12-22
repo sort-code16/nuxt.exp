@@ -1,14 +1,12 @@
 import jwt from 'jsonwebtoken';
 import type { H3Event } from 'h3';
 
-export type JWTUserPayloadType = jwt.JwtPayload & SafeUserDatabaseType;
-
 const TOKEN_COOKIE_NAME = 'access_token';
 
-export function setAuthCookie(event: H3Event, user: SafeUserDatabaseType) {
+export function setAuthCookie(event: H3Event, payload: SessionPayloadType) {
     const { jwtSecret } = useRuntimeConfig();
 
-    const token = jwt.sign(user, jwtSecret, { expiresIn: '3d' });
+    const token = jwt.sign(payload, jwtSecret, { expiresIn: '3d' });
 
     setCookie(event, TOKEN_COOKIE_NAME, token, {
         httpOnly: true,
@@ -31,7 +29,7 @@ export function getUserFromAuthCookie(event: H3Event) {
     try {
         const { jwtSecret } = useRuntimeConfig();
 
-        return jwt.verify(token, jwtSecret) as JWTUserPayloadType;
+        return jwt.verify(token, jwtSecret) as JWTPayloadType;
     } catch {
         clearAuthCookie(event);
 

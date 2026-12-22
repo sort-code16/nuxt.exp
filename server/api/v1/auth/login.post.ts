@@ -40,7 +40,10 @@ export default defineEventHandler(async (event) => {
 
     const { password: _, ...data } = user;
 
-    setAuthCookie(event, data);
+    setAuthCookie(event, {
+        id: data.id,
+        role: data.role,
+    });
 
     return { data };
 });
