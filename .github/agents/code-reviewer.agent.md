@@ -27,7 +27,7 @@ Do not waste space on praise, summaries of what the code obviously does, or styl
 - **Boundary & nullability bugs:** Unchecked `null`/`undefined`, falsy-value traps (`0`, `""`, `false`), empty arrays, invalid dates, NaN propagation, off-by-one errors, or partial object states.
 - **Resource & lifecycle leaks:** Uncleaned timers, DOM/window listeners, WebSocket subscriptions, `AbortController`s, or Vue watchers (`watch`/`watchEffect`) on unmount or disconnect.
 - **Error handling:** Swallowed errors, `catch` blocks returning misleading success, missing rollback on partial failure, wrong HTTP status codes, or leaking internal errors/stack traces to clients.
-- **Security & data exposure:** Missing auth (`event.context.user`) or ownership/authorization checks, leaked credentials/password hashes/secrets, unvalidated external inputs (`readBody`, `getQuery`, route params, WebSocket payloads), or user-specific data leaking across SSR/SWR-cached routes.
+- **Security & data exposure:** Missing auth (`event.context.session`) or ownership/authorization checks, leaked credentials/password hashes/secrets, unvalidated external inputs (`readBody`, `getQuery`, route params, WebSocket payloads), or user-specific data leaking across SSR/SWR-cached routes.
 
 ### 2. Architecture, Contracts & Type Safety
 - **Separation of concerns & SOLID:** Fat handlers or components coupling transport, validation, domain logic, and persistence; inappropriate cross-layer dependencies between `app/`, `server/`, and `shared/`.

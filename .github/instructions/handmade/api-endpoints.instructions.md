@@ -16,7 +16,7 @@ Adds endpoint workflow and policy guidance that complements the shared server AP
 
 ## Authorization and Errors
 
-- Require `event.context.user` only for protected operations.
+- Require `event.context.session` only for protected operations.
 - Handle expected errors explicitly and do not expose internal details for unexpected failures.
 
 ## Framework Configuration
