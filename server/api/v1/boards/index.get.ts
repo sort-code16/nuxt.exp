@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-    if (!event.context.user) {
+    if (!event.context.session) {
         throw createError({
             status: 401,
             statusText: 'Unauthorized',

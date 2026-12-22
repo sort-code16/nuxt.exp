@@ -1,16 +1,14 @@
 export default defineEventHandler(async (event) => {
-    if (!event.context.user) return null;
+    if (!event.context.session) return null;
 
-    const { iat, exp, ...data } = event.context.user;
+    const { id } = event.context.session;
 
-    let doesUserExist: boolean;
+    let user;
 
     try {
-        doesUserExist = await usersRepository.isUserExistByEmail(data.email);
+        user = await usersRepository.getUserById(id);
     } catch (error) {
         console.error(`[Turso crash at ${event.path}]: `, error);
-
-        // throw error;
 
         throw createError({
             status: 500,
@@ -19,11 +17,13 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    if (!doesUserExist) {
+    if (!user) {
         clearAuthCookie(event);
 
         return null;
     }
+
+    const { password: _, ...data } = user;
 
     return data;
 });

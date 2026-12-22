@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export default defineEventHandler(async (event) => {
-    if (!event.context.user) {
+    if (!event.context.session) {
         throw createError({
             status: 401,
             statusText: 'Unauthorized',
@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const { id } = event.context.user;
+    const { id } = event.context.session;
 
     let user;
 

@@ -32,7 +32,7 @@ export const usersRepository = {
             .get()
     ),
 
-    isUserExistByEmail: async (email: UserDatabaseType['email']): Promise<boolean> => {
+    /* isUserExistByEmail: async (email: UserDatabaseType['email']): Promise<boolean> => {
         const result = await db
             .select({ id: tables.usersTable.id })
             .from(tables.usersTable)
@@ -40,7 +40,7 @@ export const usersRepository = {
             .limit(1);
 
         return !!result.length;
-    },
+    }, */
 
     deleteUserById: async (id: UserDatabaseType['id'], tx?: TransactionClient): Promise<boolean> => {
         const result = await (tx || db)
