@@ -11,7 +11,7 @@ definePageMeta({
 
 const { user } = useAuth();
 const { success } = useNotifications();
-const { errors, setErrorsToFields } = useFormValidation();
+const { errors, validateField, validateForm, setErrorsToFields } = useFormValidation();
 
 const timeFieldProps: Intl.DateTimeFormatOptions & { class: string } = {
     year: 'numeric',
@@ -23,6 +23,11 @@ const timeFieldProps: Intl.DateTimeFormatOptions & { class: string } = {
     class: 'nexp-text-dark',
 };
 
+const formValidationConfig: IFormValidationConfig = {
+    email: { schema: updateProfileSchema.shape.email },
+    username: { schema: updateProfileSchema.shape.username },
+};
+
 const passwordValidationConfig: IFieldValidationConfig = {
     schema: deleteProfileSchema.shape.password,
 };
@@ -30,11 +35,15 @@ const passwordValidationConfig: IFieldValidationConfig = {
 const deleteConfirmationDialogId = 'deleteAccountConfirmation';
 const deleteConfirmationDialog = useTemplateRef<DialogInstance>(deleteConfirmationDialogId);
 
-const formData = reactive<Omit<Required<RegisterSchemaType>, 'password'>>({
+const formData = reactive<UpdateProfileSchemaType>({
     email: '',
     username: '',
 });
 
+const initialFormData = shallowRef<UpdateProfileSchemaType | null>(null);
+
+const isEmailEditable = ref(false);
+const isUpdating = ref(false);
 const isDeleting = ref(false);
 const password = ref('');
 const deleteConfirmationError = ref('');
@@ -49,6 +58,28 @@ const roleBadgeColor = computed(() => {
 
     return user.value ? colors[user.value.role] : undefined;
 });
+
+const isUnchanged = computed(() => {
+    if (!initialFormData.value) return false;
+
+    const keys = Object.keys(formData);
+
+    return keys.every((key) => Object.is(
+        formData[key].trim(),
+        initialFormData.value[key].trim(),
+    ));
+
+    // return isShallowEqual(toRaw(formData), initialFormData.value);
+});
+
+const submitForm = async (event: Event) => {
+    if (isUpdating.value) return;
+    if (!validateForm(event, formValidationConfig)) return;
+
+    isUpdating.value = true;
+
+    setTimeout(() => isUpdating.value = false, 3000);
+};
 
 const clearDeleteConfirmationError = () => deleteConfirmationError.value = '';
 const clearPasswordError = () => errors.password = '';
@@ -123,10 +154,26 @@ const closeDeleteConfirmationByAction = async (event: SubmitEvent) => {
     }
 };
 
-onMounted(() => {
-    if (!user.value) return;
+watch(
+    () => user.value && [user.value.email, user.value.username], // as const
+    (values) => {
+        if (!values) return;
 
-    Object.assign(formData, user.value);
+        const [email, username] = values;
+
+        formData.email = email;
+        formData.username = username;
+
+        initialFormData.value = { ...toRaw(formData) };
+    },
+    { immediate: true },
+);
+
+watch(isEmailEditable, (value) => {
+    if (value) return;
+    if (errors.email) setErrorsToFields({ email: '' });
+
+    formData.email = initialFormData.value.email;
 });
 </script>
 
@@ -137,8 +184,8 @@ onMounted(() => {
             <BaseChips :label="user.role" :color="roleBadgeColor" />
         </header>
 
-        <form class="nexp-mb-4" novalidate @submit.prevent="() => {}">
-            <div class="nexp-mb-3" style="border-bottom: 1px solid #eee">
+        <form class="nexp-mb-3 has-bottom-divider" novalidate @submit.prevent="submitForm">
+            <div class="nexp-mb-3 has-bottom-divider">
                 <div class="nexp-mb-3 time-field">
                     <span>Created:</span>
 
@@ -159,25 +206,48 @@ onMounted(() => {
             </div>
 
             <div class="nexp-mb-3">
-                <BaseTextField
-                    v-model="formData.email"
-                    type="email"
-                    label="Email:"
-                    name="email"
-                    autocomplete="email"
-                    required
-                    readonly
-                />
+                <label class="checkbox-field">
+                    <input type="checkbox" v-model="isEmailEditable" />
+                    I want to change my email
+                </label>
             </div>
 
-            <BaseTextField
-                v-model="formData.username"
-                label="Username:"
-                name="username"
-                autocomplete="username"
-                required
-                readonly
-            />
+            <div class="nexp-mb-3">
+                <BaseFieldValidationWrapper :error="errors.email" v-slot="{ describedBy }">
+                    <BaseTextField
+                        v-model="formData.email"
+                        type="email"
+                        label="Email:"
+                        name="email"
+                        autocomplete="email"
+                        :required="isEmailEditable"
+                        :readonly="!isEmailEditable"
+                        :invalid="!!errors.email"
+                        :aria-describedby="describedBy"
+                        @blur="validateField('email', $event, formValidationConfig.email)"
+                    />
+                </BaseFieldValidationWrapper>
+            </div>
+
+            <div class="nexp-mb-3">
+                <BaseFieldValidationWrapper :error="errors.username" v-slot="{ describedBy }">
+                    <BaseTextField
+                        v-model="formData.username"
+                        label="Username:"
+                        name="username"
+                        autocomplete="username"
+                        required
+                        :invalid="!!errors.username"
+                        :aria-describedby="describedBy"
+                        @blur="validateField('username', $event, formValidationConfig.username)"
+                    />
+                </BaseFieldValidationWrapper>
+            </div>
+
+            <div class="nexp-mb-3 submit-btn-group">
+                <BaseButton label="Save changes" level="primary" :disabled="isUpdating || isUnchanged" />
+                <BaseCircleLoader v-if="isUpdating" size="sm" />
+            </div>
         </form>
 
         <BaseButton
@@ -237,6 +307,10 @@ header {
     align-items: center;
 }
 
+.has-bottom-divider {
+    border-bottom: 1px solid #eee;
+}
+
 .time-field {
     display: flex;
     flex-direction: column;
@@ -245,6 +319,18 @@ header {
     @media (width >= 414px) {
         flex-direction: row;
         justify-content: space-between;
+    }
+}
+
+.checkbox-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #474747;
+
+    input {
+        margin: 0;
     }
 }
 
