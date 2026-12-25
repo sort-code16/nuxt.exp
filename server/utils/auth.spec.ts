@@ -10,7 +10,7 @@ import {
 } from 'vitest';
 
 import type { H3Event } from 'h3';
-import type { SessionPayloadType } from '#shared/types/session';
+import type { SessionPayloadType } from '#server/types/session';
 
 const mocks = vi.hoisted(() => {
     const signedToken = 'test-signed-token';
