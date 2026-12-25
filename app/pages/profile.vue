@@ -35,12 +35,12 @@ const passwordValidationConfig: IFieldValidationConfig = {
 const deleteConfirmationDialogId = 'deleteAccountConfirmation';
 const deleteConfirmationDialog = useTemplateRef<DialogInstance>(deleteConfirmationDialogId);
 
-const formData = reactive<UpdateProfileSchemaType>({
+let initialFormData: Required<UpdateProfileSchemaType> = {
     email: '',
     username: '',
-});
+};
 
-const initialFormData = shallowRef<UpdateProfileSchemaType | null>(null);
+const formData = reactive({ ...initialFormData });
 
 const isEmailEditable = ref(false);
 const isUpdating = ref(false);
@@ -59,18 +59,7 @@ const roleBadgeColor = computed(() => {
     return user.value ? colors[user.value.role] : undefined;
 });
 
-const isUnchanged = computed(() => {
-    if (!initialFormData.value) return false;
-
-    const keys = Object.keys(formData);
-
-    return keys.every((key) => Object.is(
-        formData[key].trim(),
-        initialFormData.value[key].trim(),
-    ));
-
-    // return isShallowEqual(toRaw(formData), initialFormData.value);
-});
+const isUnchanged = computed(() => isShallowObjectEqual(initialFormData, formData));
 
 const submitForm = async (event: Event) => {
     if (isUpdating.value) return;
@@ -155,7 +144,7 @@ const closeDeleteConfirmationByAction = async (event: SubmitEvent) => {
 };
 
 watch(
-    () => user.value && [user.value.email, user.value.username], // as const
+    () => user.value && [user.value.email, user.value.username] as const,
     (values) => {
         if (!values) return;
 
@@ -164,16 +153,16 @@ watch(
         formData.email = email;
         formData.username = username;
 
-        initialFormData.value = { ...toRaw(formData) };
+        initialFormData = { ...formData };
     },
     { immediate: true },
 );
 
 watch(isEmailEditable, (value) => {
     if (value) return;
-    if (errors.email) setErrorsToFields({ email: '' });
+    if (errors.email) setErrorsToFields({ email: [''] });
 
-    formData.email = initialFormData.value.email;
+    formData.email = initialFormData.email;
 });
 </script>
 
@@ -208,7 +197,7 @@ watch(isEmailEditable, (value) => {
             <div class="nexp-mb-3">
                 <label class="checkbox-field">
                     <input type="checkbox" v-model="isEmailEditable" />
-                    I want to change my email
+                    <span class="nexp-text-dark">I want to change my email</span>
                 </label>
             </div>
 
@@ -220,7 +209,7 @@ watch(isEmailEditable, (value) => {
                         label="Email:"
                         name="email"
                         autocomplete="email"
-                        :required="isEmailEditable"
+                        required
                         :readonly="!isEmailEditable"
                         :invalid="!!errors.email"
                         :aria-describedby="describedBy"
@@ -327,10 +316,11 @@ header {
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: #474747;
+    cursor: pointer;
 
     input {
         margin: 0;
+        cursor: inherit;
     }
 }
 
