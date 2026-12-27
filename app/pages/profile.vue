@@ -3,6 +3,7 @@ import { BaseConfirmationDialog } from '#components'
 import { FetchError } from 'ofetch';
 
 type DialogInstanceType = InstanceType<typeof BaseConfirmationDialog>;
+type FormDataType = Required<UpdateProfileSchemaType>;
 
 definePageMeta({
     middleware: 'authorized-user-only',
@@ -35,7 +36,15 @@ const passwordValidationConfig: IFieldValidationConfig = {
 const deleteConfirmationDialogId = 'deleteAccountConfirmation';
 const deleteConfirmationDialog = useTemplateRef<DialogInstanceType>(deleteConfirmationDialogId);
 
-const initialFormData = shallowRef<Required<UpdateProfileSchemaType>>({
+/**
+ * Initial form snapshot.
+ * `Readonly` blocks property mutations, allowing only full `.value` replacement.
+ *
+ * @example
+ * initialFormData.value = { email, username }; // allowed
+ * initialFormData.value.email = 'new@mail.com'; // TS error
+ */
+const initialFormData = shallowRef<Readonly<FormDataType>>({
     email: '',
     username: '',
 });
