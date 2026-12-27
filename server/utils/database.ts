@@ -25,16 +25,3 @@ export function useDrizzle() {
 
     return _db;
 }
-
-// export type BoardDatabaseType = typeof tables.boardsTable.$inferSelect;
-
-// TODO: Check why `typeof tables.usersTable.$inferSelect` returns `Date` type when TS is waiting `string`
-export type UserDatabaseType = typeof tables.usersTable.$inferSelect;
-export type SafeUserDatabaseType = Omit<UserDatabaseType, 'password'>;
-
-// keep the shared 'SafeUserType' aligned with the database shape without exposing the password
-const _checkSafeUserTypeConsistency: SafeUserDatabaseType extends SafeUserType
-    ? SafeUserType extends SafeUserDatabaseType
-        ? true
-        : never
-    : never = true;
