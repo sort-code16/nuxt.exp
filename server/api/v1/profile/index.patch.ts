@@ -23,6 +23,31 @@ export default defineEventHandler(async (event) => {
     const { id } = event.context.session;
     const { email, username } = validatedBodyResult.data;
 
+    if (email) {
+        let isEmailTaken;
+
+        try {
+            isEmailTaken = await usersRepository.isUserExistByEmail(email);
+        } catch (error) {
+            console.error(`[Turso crash at ${event.path} (finding user by email)]: `, error);
+
+            throw createError({
+                status: 500,
+                statusText: 'Internal Server Error',
+                message: 'An unexpected server error occurred.',
+            });
+        }
+
+        if (isEmailTaken) {
+            throw createError({
+                status: 422,
+                statusText: 'Validation Error',
+                message: 'Validation failed for the provided data.',
+                data: { email: ['Please enter a different email address.'] },
+            });
+        }
+    }
+
     let user;
 
     try {
@@ -32,7 +57,7 @@ export default defineEventHandler(async (event) => {
             updatedAt: new Date(),
         });
     } catch (error) {
-        console.error(`[Turso crash at ${event.path}]: `, error);
+        console.error(`[Turso crash at ${event.path} (updating user by id)]: `, error);
 
         throw createError({
             status: 500,
