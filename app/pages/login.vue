@@ -69,8 +69,7 @@ const submitForm = async (event: Event) => {
 
             danger(msg, `Error ${e.status}`);
         } else {
-            // other system errors, like network issues, etc.
-            console.error(e);
+            console.error('Failed to login.', e);
         }
     } finally {
         loading.value = false;
