@@ -10,7 +10,7 @@ definePageMeta({
     title: 'Profile',
 });
 
-const { user, setUser } = useAuth();
+const { user, updateUser } = useAuth();
 const { success, danger } = useNotifications();
 const { errors, validateField, validateForm, setErrorsToFields } = useFormValidation();
 
@@ -89,7 +89,7 @@ const submitForm = async (event: Event) => {
 
         isEmailEditable.value = false;
 
-        setUser(response.data);
+        updateUser(response.data);
         success('Your profile has been updated.', undefined, 4000);
     } catch (e) {
         if (e instanceof FetchError) {

@@ -6,7 +6,7 @@ export default function useAuth() {
     const user = useState<SafeUserType | null>('auth:user', () => null);
     const loading = useState<boolean>('auth:loading', () => false);
 
-    const setUser = (data: SafeUserType | null) => user.value = data;
+    const updateUser = (data: SafeUserType | null) => user.value = data;
 
     const fetchUser = async () => {
         loading.value = true;
@@ -26,7 +26,7 @@ export default function useAuth() {
 
             console.error('Error while getting data: ', e);
 
-            setUser(null);
+            updateUser(null);
         } finally {
             loading.value = false;
         }
@@ -38,7 +38,7 @@ export default function useAuth() {
             body: credentials,
         });
 
-        setUser(response.data);
+        updateUser(response.data);
 
         return response;
     };
@@ -55,7 +55,7 @@ export default function useAuth() {
     const logout = async () => {
         await $fetch('/api/v1/auth/logout', { method: 'POST' });
 
-        setUser(null);
+        updateUser(null);
 
         return navigateTo('/login'); // , { replace: true }
     };
@@ -65,7 +65,7 @@ export default function useAuth() {
         loading: readonly(loading),
         isLoggedIn: computed(() => !!user.value),
 
-        setUser,
+        updateUser,
         fetchUser,
         login,
         register,
