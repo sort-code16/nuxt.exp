@@ -7,6 +7,6 @@ export interface SafeUserType {
     readonly email: string;
     readonly username: string;
     readonly role: UserRoleType;
-    readonly createdAt: Date;
-    readonly updatedAt: Date | null;
+    readonly createdAt: string;
+    readonly updatedAt: string | null;
 }
