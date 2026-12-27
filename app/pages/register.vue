@@ -179,7 +179,7 @@ const submitForm = async (event: Event) => {
 
         <p>
             Already have an account?
-            <NuxtLink to="/login">Login</NuxtLink>
+            <NuxtLink to="/login">Log in</NuxtLink>
         </p>
     </section>
 </template>

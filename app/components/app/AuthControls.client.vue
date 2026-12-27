@@ -16,7 +16,8 @@ const isProfilePage = computed(() => route.path === '/profile');
             </span>
 
             <BaseButton type="button" level="reject" @click="logout">
-                Logout
+                <BaseIcon name="log-out" class="nexp-me-1" />
+                <span>Log out</span>
             </BaseButton>
         </template>
 
@@ -27,7 +28,7 @@ const isProfilePage = computed(() => route.path === '/profile');
             v-slot="{ navigate }"
         >
             <BaseButton type="button" level="link" @click="navigate">
-                {{ isLoginPage ? 'Register' : 'Login' }}
+                {{ isLoginPage ? 'Register' : 'Log in' }}
             </BaseButton>
         </NuxtLink>
     </div>
