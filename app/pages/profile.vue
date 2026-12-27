@@ -2,15 +2,15 @@
 import { BaseConfirmationDialog } from '#components'
 import { FetchError } from 'ofetch';
 
-type DialogInstance = InstanceType<typeof BaseConfirmationDialog>;
+type DialogInstanceType = InstanceType<typeof BaseConfirmationDialog>;
 
 definePageMeta({
     middleware: 'authorized-user-only',
     title: 'Profile',
 });
 
-const { user } = useAuth();
-const { success } = useNotifications();
+const { user, setUser } = useAuth();
+const { success, danger } = useNotifications();
 const { errors, validateField, validateForm, setErrorsToFields } = useFormValidation();
 
 const timeFieldProps: Intl.DateTimeFormatOptions & { class: string } = {
@@ -33,14 +33,14 @@ const passwordValidationConfig: IFieldValidationConfig = {
 };
 
 const deleteConfirmationDialogId = 'deleteAccountConfirmation';
-const deleteConfirmationDialog = useTemplateRef<DialogInstance>(deleteConfirmationDialogId);
+const deleteConfirmationDialog = useTemplateRef<DialogInstanceType>(deleteConfirmationDialogId);
 
-let initialFormData: Required<UpdateProfileSchemaType> = {
+const initialFormData = shallowRef<Required<UpdateProfileSchemaType>>({
     email: '',
     username: '',
-};
+});
 
-const formData = reactive({ ...initialFormData });
+const formData = reactive({ ...initialFormData.value });
 
 const isEmailEditable = ref(false);
 const isUpdating = ref(false);
@@ -59,7 +59,7 @@ const roleBadgeColor = computed(() => {
     return user.value ? colors[user.value.role] : undefined;
 });
 
-const isUnchanged = computed(() => isShallowObjectEqual(initialFormData, formData));
+const isUnchanged = computed(() => isShallowObjectEqual(initialFormData.value, formData));
 
 const submitForm = async (event: Event) => {
     if (isUpdating.value) return;
@@ -67,7 +67,46 @@ const submitForm = async (event: Event) => {
 
     isUpdating.value = true;
 
-    setTimeout(() => isUpdating.value = false, 3000);
+    try {
+        const { email, username } = formData;
+
+        const response = await $fetch('/api/v1/profile', {
+            method: 'PATCH',
+            body: {
+                ...(isEmailEditable.value && { email }),
+                username,
+            },
+        });
+
+        isEmailEditable.value = false;
+
+        setUser(response.data);
+        success('Your profile has been updated.', undefined, 4000);
+    } catch (e) {
+        if (e instanceof FetchError) {
+            const msg = e.data?.message || e.message || 'Something went wrong';
+
+            if (!e.status) {
+                danger(msg);
+
+                return;
+            }
+
+            const fieldErrors = e.data?.data;
+
+            if (e.status === 422 && fieldErrors) {
+                setErrorsToFields(fieldErrors);
+
+                return;
+            }
+
+            danger(msg, `Error ${e.status}`);
+        } else {
+            console.error('Failed to update profile.', e);
+        }
+    } finally {
+        isUpdating.value = false;
+    }
 };
 
 const clearDeleteConfirmationError = () => deleteConfirmationError.value = '';
@@ -153,7 +192,7 @@ watch(
         formData.email = email;
         formData.username = username;
 
-        initialFormData = { ...formData };
+        initialFormData.value = { email, username };
     },
     { immediate: true },
 );
@@ -162,7 +201,7 @@ watch(isEmailEditable, (value) => {
     if (value) return;
     if (errors.email) setErrorsToFields({ email: [''] });
 
-    formData.email = initialFormData.email;
+    formData.email = initialFormData.value.email;
 });
 </script>
 
@@ -221,7 +260,7 @@ watch(isEmailEditable, (value) => {
             <div class="nexp-mb-3">
                 <BaseFieldValidationWrapper :error="errors.username" v-slot="{ describedBy }">
                     <BaseTextField
-                        v-model="formData.username"
+                        v-model.trim="formData.username"
                         label="Username:"
                         name="username"
                         autocomplete="username"
