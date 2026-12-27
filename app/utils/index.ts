@@ -9,15 +9,19 @@
  * or internal state of built-in objects (e.g. Date, Map, Set, RegExp).
  *
  * @example
- * isShallowObjectEqual({ name: 'Mike' }, { name: 'Mike' });
+ * const obj1 = { name: 'Mike' };
+ * const obj2 = { name: 'Mike' };
+ *
+ * isShallowObjectEqual(obj1, obj2); // true
  *
  * @example
- * const state = reactive({ name: 'Mike' });
- * isShallowObjectEqual(state, { name: 'Mike' });
+ * const state1 = reactive({ name: 'Mike' });
+ * const state2 = ref({ name: 'Jimmy' });
+ * const state3 = shallowRef({ name: 'Jenna' });
  *
- * @example
- * const state = ref({ name: 'Mike' });
- * isShallowObjectEqual(state.value, { name: 'Mike' });
+ * isShallowObjectEqual(state1, { name: 'Mike' }); // true
+ * isShallowObjectEqual(state2.value, { name: 'Jimmy' }); // true
+ * isShallowObjectEqual(state3.value, { name: 'Jenna' }); // true
  */
 export function isShallowObjectEqual<T extends object>(current: T, target: T): boolean {
     const currentKeys = Object.keys(current) as (keyof T)[];
