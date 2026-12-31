@@ -243,6 +243,36 @@ watch(isEmailEditable, (value) => {
             </div>
 
             <div class="nexp-mb-3">
+                <!--
+                    v-model="isEmailEditable"
+                    name="canChangeEmail"
+                    disabled
+                -->
+
+                <!-- <BaseCheckbox
+                    :modelValue="isEmailEditable"
+                    label="I want to change my email"
+                    required
+                    class="test-class-1 test-class-2"
+                    style="background-color: #eee"
+                    @update:model-value="$event => (isEmailEditable = $event)"
+                    @update:model-value="isEmailEditable = $event"
+                /> -->
+
+                <BaseFieldValidationWrapper :error="errors.canChangeEmail" v-slot="{ describedBy }">
+                    <BaseCheckbox
+                        v-model="isEmailEditable"
+                        label="I want to change my email"
+                        name="canChangeEmail"
+                        required
+                        :aria-invalid="!!errors.canChangeEmail || undefined"
+                        :aria-describedby="describedBy"
+                        @change="validateField('canChangeEmail', $event)"
+                    />
+                </BaseFieldValidationWrapper>
+            </div>
+
+            <div class="nexp-mb-3">
                 <label class="checkbox-field">
                     <input type="checkbox" v-model="isEmailEditable" />
                     <span class="nexp-text-dark">I want to change my email</span>

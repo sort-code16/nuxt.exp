@@ -16,7 +16,6 @@ const errorMessageID = useId();
             v-if="error"
             :id="errorMessageID"
             class="nexp-field-validation-wrapper__error-message"
-            role="alert"
         >
             {{ error }}
         </p>
